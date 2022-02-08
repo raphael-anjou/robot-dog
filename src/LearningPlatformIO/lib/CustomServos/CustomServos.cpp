@@ -8,22 +8,10 @@
 #include <Servo.h>
 #include <CustomServos.h>
 
-CustomServos::CustomServos(int pin, char const *name, int angle_min, int angle_max)
+CustomServos::CustomServos(int pin, char const *name)
 {
     _pin = pin;
-    _angle_min = angle_min;
-    _angle_max = angle_max;
     _name = *name;
-}
-
-void CustomServos::max_rotation()
-{
-    _servo.write(_angle_max);
-}
-
-void CustomServos::min_rotation()
-{
-    _servo.write(_angle_min);
 }
 
 void CustomServos::write(int angle)
@@ -34,13 +22,6 @@ void CustomServos::write(int angle)
 void CustomServos::attach()
 {
     _servo.attach(_pin);
-    for (int i = 0; i < 3; i++)
-    {
-        digitalWrite(LED_BUILTIN, HIGH);
-        delay(100);
-        digitalWrite(LED_BUILTIN, LOW);
-        delay(100);
-    }
 }
 
 void CustomServos::control_with_potentio(int pin_potentio1)

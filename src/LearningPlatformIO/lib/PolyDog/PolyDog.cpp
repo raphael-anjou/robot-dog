@@ -43,19 +43,20 @@ void PolyDog::forward_leg(int leg_number, int step, int offset_hanche, int offse
         servo_genou = _servoGenouB;
         break;
     case 3: // LEG C
-        servo_hanche = _servoHancheB;
-        servo_genou = _servoGenouB;
+        servo_hanche = _servoHancheC;
+        servo_genou = _servoGenouC;
         break;
     case 4: // LEG D
-        servo_hanche = _servoHancheB;
-        servo_genou = _servoGenouB;
+        servo_hanche = _servoHancheD;
+        servo_genou = _servoGenouD;
         break;
     default:
         servo_hanche = _servoHancheA;
         servo_genou = _servoGenouA;
     }
 
-    // Selection of the part of the movement to do
+    // Selection of the stage of the movement to do
+    // All values in the following commands were arbitraty chosen
     switch (step)
     {
     case 1:
@@ -65,38 +66,33 @@ void PolyDog::forward_leg(int leg_number, int step, int offset_hanche, int offse
         break;
 
     case 2:
-        // Lift leg
         servo_genou.write(abs(offset_genou - 30));
         break;
 
     case 3:
-        // Go forward
         servo_hanche.write(abs(offset_hanche - 85));
         break;
 
     case 4:
-        // Go forward
         servo_hanche.write(abs(offset_hanche - 85));
         break;
 
     case 5:
-        // Start position again
         servo_genou.write(abs(offset_genou - 77));
         break;
 
     case 6:
-        // Go forward
         servo_hanche.write(abs(offset_hanche - 38));
         break;
 
     case 7:
-        // Start position
+        // Equal to start position
         servo_hanche.write(abs(offset_hanche - 42));
         servo_genou.write(abs(offset_genou - 85));
         break;
 
     default:
-        // Start position
+        // Equal to start position
         servo_hanche.write(abs(offset_hanche - 42));
         servo_genou.write(abs(offset_genou - 85));
         break;
@@ -114,49 +110,61 @@ void PolyDog::hold_shoulders()
 void PolyDog::attach_all_motors()
 {
     _servoEpauleA.attach();
-    // this->_servoHancheA.attach();
-    // this->_servoGenouA.attach();
+    _servoHancheA.attach();
+    _servoGenouA.attach();
+
     _servoEpauleB.attach();
-    // this->_servoHancheB.attach();
-    // this->_servoGenouB.attach();
+    _servoHancheB.attach();
+    _servoGenouB.attach();
+
     _servoEpauleC.attach();
-    // this->_servoHancheC.attach();
-    // this->_servoGenouC.attach();
+    _servoHancheC.attach();
+    _servoGenouC.attach();
+
     _servoEpauleD.attach();
-    // this->_servoHancheD.attach();
-    // this->_servoGenouD.attach();
+    _servoHancheD.attach();
+    _servoGenouD.attach();
 }
 
 void PolyDog::start()
 {
     int delay_time = 300;
     // Start position
-    delay(delay_time);
-    this->_servoHancheA.write(abs(180 - 42));
-    this->_servoGenouA.write(abs(180 - 85));
+    _servoHancheA.write(abs(180 - 42));
+    _servoGenouA.write(abs(180 - 85));
 
-    delay(delay_time);
-    this->_servoHancheB.write(abs(42));
-    this->_servoGenouB.write(abs(85));
+    _servoHancheB.write(abs(42));
+    _servoGenouB.write(abs(85));
 
-    delay(delay_time);
-    this->_servoHancheC.write(abs(42));
-    this->_servoGenouC.write(abs(85));
+    _servoHancheC.write(abs(42));
+    _servoGenouC.write(abs(85));
 
-    delay(delay_time);
-    this->_servoHancheD.write(abs(180 - 42));
-    this->_servoGenouD.write(abs(180 - 85));
+    _servoHancheD.write(abs(180 - 42));
+    _servoGenouD.write(abs(180 - 85));
+
+    this->hold_shoulders();
 }
 
 void PolyDog::move_forward()
 {
-    Serial.println("jambe A");
-    this->forward_leg(1, 0, 180, 180); // LEG A
-    Serial.println("jambe B");
-    this->forward_leg(2, 0, 0, 0); // LEG B
-    Serial.println("jambe C");
-    this->forward_leg(3, 0, 0, 0); // LEG C
-    Serial.println("jambe D");
-    this->forward_leg(4, 0, 180, 180); // LEG D
-    Serial.println("-------------");
+    int number_of_stages = 7;
+    int decalage_A = 0;
+    int decalage_B = 4;
+    int decalage_C = 0;
+    int decalage_D = 4;
+
+    for (int stage = 1; stage < number_of_stages + 1; stage++)
+    {
+        Serial.println("jambe A");
+        this->forward_leg(1, (stage + decalage_A) % number_of_stages, 180, 180);
+        Serial.println("jambe B");
+        this->forward_leg(2, (stage + decalage_B) % number_of_stages, 0, 0);
+        Serial.println("jambe C");
+        this->forward_leg(3, (stage + decalage_C) % number_of_stages, 0, 0);
+        Serial.println("jambe D");
+        this->forward_leg(4, (stage + decalage_D) % number_of_stages, 180, 180);
+        Serial.println("-------------");
+
+        delay(100);
+    }
 }
