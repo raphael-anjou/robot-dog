@@ -8,19 +8,19 @@
 #include <CustomServos.h>
 #include <PolyDog.h>
 
-PolyDog::PolyDog() : _servoEpauleA(36),
-                     _servoHancheA(35),
-                     _servoGenouA(34),
-                     _servoEpauleB(32),
-                     _servoHancheB(31),
-                     _servoGenouB(30),
-                     _servoEpauleC(2),
-                     _servoHancheC(3),
-                     _servoGenouC(4),
-                     _servoEpauleD(8),
-                     _servoHancheD(7),
-                     _servoGenouD(6),
-
+PolyDog::PolyDog() : 
+                     _servoEpauleA(8, "epauleA"),
+                     _servoHancheA(9, "hancheA"),
+                     _servoGenouA(10, "genouA"),
+                     _servoEpauleB(20, "epauleB"),
+                     _servoHancheB(21, "hancheB"),
+                     _servoGenouB(22, "genouB"),
+                     _servoEpauleC(18, "epauleC"),
+                     _servoHancheC(17, "hancheC"),
+                     _servoGenouC(16, "genouC"),
+                     _servoEpauleD(6, "epauleD"),
+                     _servoHancheD(5, "hancheD"),
+                     _servoGenouD(4, "genouD")
 {
     // HOLDER
 }
@@ -105,26 +105,28 @@ void PolyDog::hold_shoulders()
     _servoEpauleB.write(79);
     _servoEpauleC.write(158);
     _servoEpauleD.write(89);
+    Serial.println("ok");
+
 }
 
-void PolyDog::attach_all_motors()
-{
-    _servoEpauleA.attach();
-    _servoHancheA.attach();
-    _servoGenouA.attach();
+// void PolyDog::attach_all_motors()
+// {
+//     _servoEpauleA.attach();
+//     _servoHancheA.attach();
+//     _servoGenouA.attach();
 
-    _servoEpauleB.attach();
-    _servoHancheB.attach();
-    _servoGenouB.attach();
+//     _servoEpauleB.attach();
+//     _servoHancheB.attach();
+//     _servoGenouB.attach();
 
-    _servoEpauleC.attach();
-    _servoHancheC.attach();
-    _servoGenouC.attach();
+//     _servoEpauleC.attach();
+//     _servoHancheC.attach();
+//     _servoGenouC.attach();
 
-    _servoEpauleD.attach();
-    _servoHancheD.attach();
-    _servoGenouD.attach();
-}
+//     _servoEpauleD.attach();
+//     _servoHancheD.attach();
+//     _servoGenouD.attach();
+// }
 
 void PolyDog::start()
 {
@@ -163,8 +165,17 @@ void PolyDog::move_forward()
         this->forward_leg(3, (stage + decalage_C) % number_of_stages, 0, 0);
         Serial.println("jambe D");
         this->forward_leg(4, (stage + decalage_D) % number_of_stages, 180, 180);
-        Serial.println("-------------");
+        Serial.println("------ok-------");
 
         delay(100);
     }
+}
+
+void PolyDog::walk_sideways_leg(int leg_number, int step, int offset_hanche, int offset_genou, int offset_epaule, )
+{
+
+    CustomServos servo_hanche;
+    CustomServos servo_genou;
+    CustomServos servo_epaule;
+
 }
