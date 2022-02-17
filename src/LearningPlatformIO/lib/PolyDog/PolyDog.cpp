@@ -110,24 +110,24 @@ void PolyDog::hold_shoulders()
 
 }
 
-void PolyDog::attach_all_motors()
-{
-    _servoEpauleA.attach();
-    _servoHancheA.attach();
-    _servoGenouA.attach();
+// void PolyDog::attach_all_motors()
+// {
+//     _servoEpauleA.attach();
+//     _servoHancheA.attach();
+//     _servoGenouA.attach();
 
-    _servoEpauleB.attach();
-    _servoHancheB.attach();
-    _servoGenouB.attach();
+//     _servoEpauleB.attach();
+//     _servoHancheB.attach();
+//     _servoGenouB.attach();
 
-    _servoEpauleC.attach();
-    _servoHancheC.attach();
-    _servoGenouC.attach();
+//     _servoEpauleC.attach();
+//     _servoHancheC.attach();
+//     _servoGenouC.attach();
 
-    _servoEpauleD.attach();
-    _servoHancheD.attach();
-    _servoGenouD.attach();
-}
+//     _servoEpauleD.attach();
+//     _servoHancheD.attach();
+//     _servoGenouD.attach();
+// }
 
 void PolyDog::start()
 {
