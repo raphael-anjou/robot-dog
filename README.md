@@ -8,7 +8,7 @@
 
 > Dozens of other robots inspired us to do this project and helped us in the design of our robot.
 
-![Robot Pictures](polydog-v1/docs/illustrations/polydog-v1.png)
+![Robot Pictures](PolyDog-v1/docs/illustrations/polydog-v1.png)
 
 ## Summary
 
