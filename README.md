@@ -1,29 +1,27 @@
 # PolyDog V1
 
+Two articles:
+
+- [Instructables, technical article](https://www.instructables.com/Polydog-Arduino-Project/), written by Hugo Durand
+- [Personal blog, journey overview article with videos](https://raphael-anjou.com/building/robot-dog/), written by
+  Raphaël Anjou
+
+Useful files:
+
+- [School Presentation slides](V1-polydog-presentation.pdf)
+- [School Report](V1-project-report-polydog.pdf)
+
 ## Presentation
 
 > This project has taken place during the Arduino Class of the second year of prep school at Polytech Nice Sophia.  
 > In the text, "We" will represent Raphaël Anjou and Hugo Durand, who worked together on this project.  
-> We had four months to build any project we wanted as long as it used Arduino hardware. A robot dog was an idea that we found very challenging and entertaining.
+> We had height months to build any project we wanted as long as it used Arduino hardware. A robot dog was an idea that
+> we
+> found very challenging and entertaining.
 
 > Dozens of other robots inspired us to do this project and helped us in the design of our robot.
 
 ![Robot Pictures](PolyDog_v1/docs/illustrations/polydog-v1.png)
-
-## Summary
-
-- [PolyDog V1](#PolyDog_v1)
-  - [Presentation](#presentation)
-  - [Summary](#summary)
-  - [Robot Parts](#robot-parts)
-    - [Leg parts](#leg-parts)
-    - [Body parts](#body-parts)
-    - [Electronic Components](#electronic-components)
-  - [Flowchart](#flowchart)
-    - [Initialization](#initialization)
-    - [Remote Control](#remote-control)
-    - [Camera](#camera)
-    - [Movements](#movements)
 
 ## Robot Parts
 
@@ -236,13 +234,3 @@
     </tr>
 </table>
 </tbody>
-
-## Flowchart
-
-### Initialization
-
-### Remote Control
-
-### Camera
-
-### Movements
