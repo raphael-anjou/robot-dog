@@ -3,7 +3,7 @@
 Two articles:
 
 - [Instructables, technical article](https://www.instructables.com/Polydog-Arduino-Project/), written by Hugo Durand
-- [Personal blog, journey overview article with videos](https://raphael-anjou.com/building/robot-dog/), written by
+- [Medium, journey overview article](https://medium.com/@raphael-anjou/building-a-robot-dog-without-experience-826f8d5dbf38), written by
   Raphaël Anjou
 
 Useful files:
